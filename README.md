@@ -268,13 +268,15 @@ AI-Trader Bench/
 
 ### 📋 Prerequisites
 
-
 - **Python 3.10+** 
+- **Operating System**: Windows, macOS, or Linux (cross-platform compatible)
 - **API Keys**: 
   - OpenAI (for AI models)
   - Alpha Vantage (for NASDAQ 100 data)
   - Jina AI (for market information search)
   - Tushare (for A-share market data, optional)
+
+> **✅ Windows Compatibility**: This project now fully supports Windows! We've replaced Unix-specific dependencies (like `fcntl`) with cross-platform alternatives (`filelock`). All core functionality works seamlessly on Windows, macOS, and Linux.
 
 ### ⚡ One-Click Installation
 
@@ -290,6 +292,11 @@ pip install -r requirements.txt
 cp .env.example .env
 # Edit .env file and fill in your API keys
 ```
+
+> **💡 Windows Users**: 
+> - Use `copy .env.example .env` instead of `cp` on Windows Command Prompt
+> - Or use PowerShell: `Copy-Item .env.example .env`
+> - The shell scripts in `scripts/` directory are for Unix/Linux/macOS. On Windows, you can run the Python commands directly (see manual setup guide below)
 
 ### 🔑 Environment Configuration
 
@@ -660,6 +667,7 @@ class CustomTool:
 
 ### 🌟 Future Plans
 - [x] **🇨🇳 A-Share Support** - ✅ SSE 50 Index data integration completed
+- [x] **🪟 Windows Compatibility** - ✅ Full cross-platform support (Windows, macOS, Linux)
 - [ ] **📊 Post-Market Statistics** - Automatic profit analysis
 - [ ] **🔌 Strategy Marketplace** - Add third-party strategy sharing platform
 - [ ] **🎨 Cool Frontend Interface** - Modern web dashboard

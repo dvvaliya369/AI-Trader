@@ -45,7 +45,9 @@ class MCPServiceManager:
 
         # Set signal handlers
         signal.signal(signal.SIGINT, self.signal_handler)
-        signal.signal(signal.SIGTERM, self.signal_handler)
+        # SIGTERM is not available on Windows, only register on Unix systems
+        if hasattr(signal, 'SIGTERM'):
+            signal.signal(signal.SIGTERM, self.signal_handler)
 
     def signal_handler(self, signum, frame):
         """Handle interrupt signals"""

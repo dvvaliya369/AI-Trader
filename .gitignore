@@ -2,7 +2,9 @@ CLAUDE.md
 logs/
 data/*.json
 data/*.jsonl
-# data/agent_data/
+# Agent data directories - exclude to prevent Windows path issues
+data/agent_data/*/log/
+data/agent_data_astock/*/log/
 __pycache__/
 *.pyc
 *.pyo

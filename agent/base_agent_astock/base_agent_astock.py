@@ -23,6 +23,8 @@ from langchain_openai import ChatOpenAI
 project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, project_root)
 
+from tools.path_utils import sanitize_datetime_for_path
+
 
 class DeepSeekChatOpenAI(ChatOpenAI):
     """
@@ -315,7 +317,9 @@ class BaseAgentAStock:
 
     def _setup_logging(self, today_date: str) -> str:
         """Set up log file path"""
-        log_path = os.path.join(self.base_log_path, self.signature, "log", today_date)
+        # Sanitize datetime string for cross-platform compatibility (Windows doesn't allow colons in paths)
+        sanitized_date = sanitize_datetime_for_path(today_date)
+        log_path = os.path.join(self.base_log_path, self.signature, "log", sanitized_date)
         if not os.path.exists(log_path):
             os.makedirs(log_path)
         return os.path.join(log_path, "log.jsonl")
